@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f0e5">
+  <title>Для Алёны ❤️</title>
+  <style>
+    :root { color-scheme: light; --ink:#624329; --gold:#b58a4d; --paper:#f8f0e5; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:24px 16px;
+      color:var(--ink); font-family:Georgia,"Times New Roman",serif;
+      background:radial-gradient(ellipse at top, #fffaf2 0%, var(--paper) 58%, #eee0cc 100%);
+    }
+    main { width:min(100%, 620px); text-align:center; }
+    .ornament { color:var(--gold); font-size:26px; letter-spacing:12px; margin-bottom:18px; }
+    h1 { font-weight:normal; font-size:clamp(30px,7vw,46px); line-height:1.15; margin:0 0 20px; }
+    .message { max-width:440px; margin:0 auto 28px; font-size:19px; line-height:1.65; }
+    button {
+      appearance:none; border:0; border-radius:999px; padding:16px 30px;
+      background:linear-gradient(135deg,#c7a46d,#a97839); color:white;
+      font: bold 16px Georgia,serif; letter-spacing:.2px; cursor:pointer;
+      box-shadow:0 8px 22px #8e65352b; transition:transform .2s, box-shadow .2s;
+    }
+    button:hover { transform:translateY(-2px); box-shadow:0 11px 26px #8e653540; }
+    button:focus-visible { outline:3px solid #6f4a20; outline-offset:4px; }
+    .heart { color:#a66a42; font-size:24px; margin-top:24px; }
+    .certificate { display:none; margin:30px auto 0; animation:appear .55s ease both; }
+    .certificate.visible { display:block; }
+    .certificate img {
+      display:block; width:100%; height:auto; border-radius:5px;
+      box-shadow:0 12px 35px #6043242b; border:1px solid #d6bd98;
+    }
+    .hint { margin:16px 0 0; font-size:15px; line-height:1.5; }
+    @keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:none} }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after {animation:none!important;transition:none!important} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ornament" aria-hidden="true">✧ ✦ ✧</div>
+    <h1>Алёна, ты нашла свой подарок!</h1>
+    <p class="message">
+      Я хотел, чтобы у этого подарка была своя маленькая история.<br>
+      Спасибо, что ты рядом. Я тебя люблю. ❤️
+    </p>
+    <button id="openGift" type="button" aria-expanded="false" aria-controls="certificate">
+      Открыть подарок
+    </button>
+    <div class="heart" aria-hidden="true">♡</div>
+    <section class="certificate" id="certificate" aria-live="polite">
+      <img src="assets/certificate.webp" alt="Подарочный сертификат MERI_ANNET для Алёны">
+      <p class="hint">Это твоё маленькое обещание на новое украшение. Выбирай то, что понравится именно тебе. ❤️</p>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById('openGift');
+    const certificate = document.getElementById('certificate');
+    button.addEventListener('click', () => {
+      certificate.classList.add('visible');
+      button.setAttribute('aria-expanded', 'true');
+      button.textContent = 'Подарок открыт ❤️';
+      certificate.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
